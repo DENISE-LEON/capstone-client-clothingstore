@@ -7,42 +7,45 @@ class ShoppingCartService {
         total:0
     };
 
-    addToCart(productId)
-    {
-        //mismatch with the controller path 
-        const url = `${config.baseUrl}/cart${productId}`;
-        // const headers = userService.getHeaders();
+addToCart(productId)
+{
+    const url = `${config.baseUrl}/cart/${productId}`;
+    const headers = userService.getHeaders();
 
-        axios.post(url, {})// ,{headers})
-            .then(response => {
-                this.setCart(response.data)
+    axios.post(url, 1, { headers })
+        .then(response => {
+            this.setCart(response.data);
+            this.updateCartDisplay();
+        })
+        .catch(error => {
+            console.error(error);
+            templateBuilder.append(
+                "error",
+                { error: "Add to cart failed." },
+                "errors"
+            );
+        });
 
-                this.updateCartDisplay()
+     
+}
 
-            })
-            .catch(error => {
 
-                const data = {
-                    error: "Add to cart failed."
-                };
 
-                templateBuilder.append("error", data, "errors")
-            })
+setCart(data)
+{
+    this.cart = {
+        items: [],
+        total: 0
+    };
+
+    // if your backend doesn't calculate total yet, skip this
+    this.cart.total = data.total ?? 0;
+
+    // IMPORTANT FIX
+    for (const item of Object.values(data.items)) {
+        this.cart.items.push(item);
     }
-
-    setCart(data)
-    {
-        this.cart = {
-            items: [],
-            total: 0
-        }
-
-        this.cart.total = data.total;
-
-        for (const [key, value] of Object.entries(data.items)) {
-            this.cart.items.push(value);
-        }
-    }
+}
 
     loadCart()
     {
@@ -54,7 +57,6 @@ class ShoppingCartService {
                 this.setCart(response.data)
 
                 this.updateCartDisplay()
-
             })
             .catch(error => {
 
@@ -107,6 +109,8 @@ class ShoppingCartService {
 
     buildItem(item, parent)
     {
+
+
         let outerDiv = document.createElement("div");
         outerDiv.classList.add("cart-item");
 
@@ -187,7 +191,6 @@ class ShoppingCartService {
         }
     }
 }
-
 
 
 
