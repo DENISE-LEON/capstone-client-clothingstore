@@ -1,3 +1,7 @@
+body {
+    background-color: #948c7a;
+}
+
 header
 {
     display: flex;
@@ -7,10 +11,10 @@ header
     height: 10vh;
 
     padding: 5px 15px;
-    border-bottom: solid 1px #e17055;
-    box-shadow: 5px 2px #e17055;
-    background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
-    color: #2d3436;
+    border-bottom: solid 1px #cd7cb6;
+    box-shadow: 5px 2px #669489;
+    background: linear-gradient(135deg, #669489, #3c685c);
+    color: #e6d3aa;
 }
 
 header img
@@ -33,12 +37,12 @@ header #links
 }
 
 header a {
-    color: #2d3436;
+    color: #e6d3aa;
     text-decoration: none;
 }
 
 header a:hover {
-    color: #e17055;
+    color: #a7e8ca;
 }
 
 header .cart
@@ -69,10 +73,11 @@ main > .filter-box
 {
     width: 350px;
     padding: 15px;
+    background-color: #948c7a;
 }
 
 main #min-price .slider-selection {
-    background: #BABABA;
+    background: #4d746d;
 }
 
 main > .content
@@ -107,7 +112,7 @@ main > .content-form .cart-item
 {
     width: 100px;
     cursor: pointer;
-    border: solid 1px #ccc;
+    border: solid 1px #e6aade;
 }
 
 .content-form .cart-header
@@ -120,7 +125,7 @@ main > .content-form .cart-item
 .content-form .cart-total
 {
     margin: 10px 0;
-    color: maroon;
+    color: rgb(57, 85, 74);
 }
 
 .product
@@ -130,7 +135,7 @@ main > .content-form .cart-item
 
     justify-content: space-between;
     /*width: 30%;*/
-    border: solid 1px #ccc;
+    border: solid 1px #e6aade;
     padding: 5px;
     border-radius: 5px;
     margin: 5px;
@@ -151,7 +156,7 @@ main > .content-form .cart-item
 .product .price
 {
     font-weight: 900;
-    color: #e17055;
+    color: #e98bd6;
 }
 
 .modal-body img
