@@ -31,6 +31,8 @@ addToCart(productId)
 
 
 
+
+//data items need be pulled
 setCart(data)
 {
     this.cart = {
